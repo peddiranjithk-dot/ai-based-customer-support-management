@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% macro bars(title, data) %}
+  <section class="panel">
+    <h2>{{ title }}</h2>
+    {% if data %}
+      {% set peak = data.values()|max %}
+      {% for key, n in data.items() %}
+        <div class="bar-row">
+          <span class="bar-label">{{ key|replace('_', ' ') }}</span>
+          <span class="bar-track"><span class="bar-fill" style="width: {{ (100 * n / peak)|round|int }}%"></span></span>
+          <span class="bar-n">{{ n }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No data yet.</p>
+    {% endif %}
+  </section>
+{% endmacro %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.total_tickets }}</div><div class="muted">Tickets</div></div>
+  <div class="card"><div class="num">{{ stats.chat_sessions }}</div><div class="muted">Chat sessions</div></div>
+  <div class="card"><div class="num">{{ stats.total_messages }}</div><div class="muted">Messages</div></div>
+  <div class="card"><div class="num">{{ stats.bot_resolution_rate }}%</div><div class="muted">Handled by bot</div></div>
+</div>
+
+<div class="grid">
+  {{ bars('Tickets by status', stats.by_status) }}
+  {{ bars('Tickets by priority', stats.by_priority) }}
+  {{ bars('Tickets by intent', stats.by_intent) }}
+  {{ bars('Tickets by sentiment', stats.by_sentiment) }}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Chat{% endblock %}
+{% block content %}
+<section class="chat-card">
+  <h1>How can we help?</h1>
+  <p class="muted">Ask about orders, refunds, billing, your account or technical problems.
+    Add your details so an agent can reach you if needed.</p>
+
+  <div class="row">
+    <input id="name" type="text" placeholder="Your name (optional)" maxlength="100">
+    <input id="email" type="email" placeholder="Your email (optional)" maxlength="150">
+  </div>
+
+  <div id="chat-log" class="chat-log" aria-live="polite">
+    <div class="msg bot"><div class="bubble">Hello! I'm the virtual support assistant. How can I help you today?</div></div>
+  </div>
+
+  <div class="chips">
+    <button type="button" class="chip">Where is my order?</button>
+    <button type="button" class="chip">I want a refund</button>
+    <button type="button" class="chip">How do I reset my password?</button>
+    <button type="button" class="chip">I was charged twice</button>
+    <button type="button" class="chip">Talk to a human</button>
+  </div>
+
+  <form id="chat-form" class="chat-form" autocomplete="off">
+    <input id="message" type="text" placeholder="Type your message..." maxlength="1000" required>
+    <button type="submit" class="btn">Send</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endblock %}

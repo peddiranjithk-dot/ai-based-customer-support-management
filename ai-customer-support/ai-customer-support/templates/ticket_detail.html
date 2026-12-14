@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('tickets_page') }}">&larr; All tickets</a></p>
+<h1>#{{ ticket.id }} · {{ ticket.subject }}</h1>
+
+<div class="meta">
+  <span class="badge p-{{ ticket.priority }}">{{ ticket.priority }} priority</span>
+  <span class="badge s-{{ ticket.sentiment }}">{{ ticket.sentiment or 'n/a' }} sentiment</span>
+  <span class="badge">{{ ticket.intent or 'unknown' }}</span>
+  <span class="badge st-{{ ticket.status }}">{{ ticket.status|replace('_', ' ') }}</span>
+</div>
+
+<section class="panel">
+  <h2>Customer</h2>
+  <p>{{ ticket.customer_name or 'Anonymous' }}{% if ticket.email %} · <a href="mailto:{{ ticket.email }}">{{ ticket.email }}</a>{% endif %}</p>
+  <h2>Description</h2>
+  <p class="pre">{{ ticket.description }}</p>
+</section>
+
+{% if transcript %}
+<section class="panel">
+  <h2>Chat transcript</h2>
+  <div class="chat-log static">
+    {% for m in transcript %}
+      <div class="msg {{ m.role }}"><div class="bubble">{{ m.text }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Agent response</h2>
+  <form id="update-form" class="stack" data-ticket="{{ ticket.id }}">
+    <label>Status
+      <select name="status">
+        {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == ticket.status }}>{{ s|replace('_', ' ') }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Response / internal notes
+      <textarea name="agent_response" rows="4" maxlength="2000">{{ ticket.agent_response or '' }}</textarea>
+    </label>
+    <button class="btn" type="submit">Save</button>
+    <p id="update-msg" class="muted"></p>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='tickets.js') }}"></script>{% endblock %}

@@ -1,0 +1,98 @@
+[
+  {
+    "category": "shipping",
+    "question": "Where is my order? How do I track my package?",
+    "keywords": ["track", "tracking", "order status", "delivery", "shipped", "parcel", "where is my order"],
+    "answer": "You can track your order from 'My Orders' in your account using the tracking number from your shipping confirmation email. Tracking updates can take up to 24 hours after dispatch."
+  },
+  {
+    "category": "shipping",
+    "question": "How long does delivery take?",
+    "keywords": ["shipping time", "delivery time", "how long", "arrive", "days", "estimated delivery"],
+    "answer": "Standard delivery takes 3-7 business days and express delivery takes 1-2 business days. International orders usually take 7-14 business days."
+  },
+  {
+    "category": "shipping",
+    "question": "Can I change my delivery address after placing an order?",
+    "keywords": ["change address", "wrong address", "update shipping address", "edit delivery"],
+    "answer": "You can change the delivery address within 2 hours of placing the order from 'My Orders'. After that the parcel may already be dispatched, so please contact a human agent."
+  },
+  {
+    "category": "refund",
+    "question": "How do I request a refund?",
+    "keywords": ["refund", "money back", "reimburse", "get my money back"],
+    "answer": "Go to 'My Orders', choose the order and click 'Request refund'. Refunds are issued to the original payment method within 5-7 business days after we receive your request."
+  },
+  {
+    "category": "refund",
+    "question": "What is your return policy?",
+    "keywords": ["return", "send back", "return policy", "exchange", "30 days"],
+    "answer": "You can return unused items within 30 days of delivery. Print the prepaid return label from 'My Orders' and drop the parcel at any courier point."
+  },
+  {
+    "category": "billing",
+    "question": "Why was I charged twice?",
+    "keywords": ["double charge", "charged twice", "duplicate charge", "billed twice", "overcharged"],
+    "answer": "A duplicate charge is usually a temporary authorization hold that disappears in 3-5 business days. If both charges remain after that, reply with your order number and we will investigate."
+  },
+  {
+    "category": "billing",
+    "question": "Where can I download my invoice or receipt?",
+    "keywords": ["invoice", "receipt", "billing history", "download invoice", "tax"],
+    "answer": "Invoices are available under Account > Billing > Invoices. You can download each one as a PDF."
+  },
+  {
+    "category": "billing",
+    "question": "Which payment methods do you accept?",
+    "keywords": ["payment method", "credit card", "debit card", "paypal", "upi", "pay with"],
+    "answer": "We accept Visa, MasterCard, American Express, PayPal and UPI. Cash on delivery is available in selected regions."
+  },
+  {
+    "category": "account",
+    "question": "How do I reset my password?",
+    "keywords": ["forgot password", "reset password", "change password", "can't log in", "login problem"],
+    "answer": "Click 'Forgot password' on the login page, enter your email and follow the link we send you. The link expires after 30 minutes."
+  },
+  {
+    "category": "account",
+    "question": "How do I update my email address or profile details?",
+    "keywords": ["change email", "update profile", "edit profile", "change name", "phone number"],
+    "answer": "Open Account > Profile, edit your details and press Save. A confirmation link is sent when you change your email address."
+  },
+  {
+    "category": "account",
+    "question": "How do I enable two-factor authentication?",
+    "keywords": ["2fa", "two factor", "two-factor", "security", "authenticator"],
+    "answer": "Go to Account > Security > Two-factor authentication and scan the QR code with an authenticator app such as Google Authenticator."
+  },
+  {
+    "category": "cancellation",
+    "question": "How do I cancel my subscription?",
+    "keywords": ["cancel subscription", "unsubscribe", "stop plan", "end membership"],
+    "answer": "Open Account > Subscription and click 'Cancel plan'. You keep access until the end of the current billing period and will not be charged again."
+  },
+  {
+    "category": "cancellation",
+    "question": "How do I delete my account?",
+    "keywords": ["delete account", "close account", "remove my data", "deactivate"],
+    "answer": "Account deletion is permanent. Go to Account > Privacy > Delete account and confirm with your password. Your data is removed within 30 days."
+  },
+  {
+    "category": "technical",
+    "question": "The app keeps crashing or freezing. What should I do?",
+    "keywords": ["crash", "freeze", "not responding", "app closes", "bug", "glitch"],
+    "answer": "Please update to the latest version, restart your device and clear the app cache. If the crash continues, tell us your device model and app version."
+  },
+  {
+    "category": "technical",
+    "question": "The website is not loading or is very slow.",
+    "keywords": ["slow", "not loading", "website down", "page error", "timeout", "won't load"],
+    "answer": "Try a hard refresh (Ctrl+Shift+R), clear your browser cache or try another browser. Check status.example.com for any ongoing incidents."
+  },
+  {
+    "category": "product",
+    "question": "Is this product in stock and does it come with a warranty?",
+    "keywords": ["stock", "availability", "available", "warranty", "guarantee", "out of stock"],
+    "answer": "Stock status is shown on each product page. All electronics include a 12-month limited warranty; the warranty period is listed on the product page."
+  }
+]

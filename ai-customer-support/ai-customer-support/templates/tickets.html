@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<h1>Support tickets</h1>
+
+<form method="get" class="filters">
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == current_status }}>{{ s|replace('_', ' ') }}</option>{% endfor %}
+  </select>
+  <select name="priority">
+    <option value="">All priorities</option>
+    {% for p in priorities %}<option value="{{ p }}" {{ 'selected' if p == current_priority }}>{{ p }}</option>{% endfor %}
+  </select>
+  <button class="btn small" type="submit">Filter</button>
+</form>
+
+<table class="table">
+  <thead><tr><th>#</th><th>Subject</th><th>Customer</th><th>Intent</th><th>Sentiment</th><th>Priority</th><th>Status</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for t in tickets %}
+    <tr>
+      <td><a href="{{ url_for('ticket_detail', ticket_id=t.id) }}">{{ t.id }}</a></td>
+      <td><a href="{{ url_for('ticket_detail', ticket_id=t.id) }}">{{ t.subject }}</a></td>
+      <td>{{ t.customer_name or '—' }}</td>
+      <td>{{ t.intent or '—' }}</td>
+      <td><span class="badge s-{{ t.sentiment }}">{{ t.sentiment or '—' }}</span></td>
+      <td><span class="badge p-{{ t.priority }}">{{ t.priority }}</span></td>
+      <td><span class="badge st-{{ t.status }}">{{ t.status|replace('_', ' ') }}</span></td>
+      <td class="muted">{{ t.created_at }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="muted">No tickets found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<details class="panel">
+  <summary>Create a ticket manually</summary>
+  <form id="new-ticket-form" class="stack">
+    <div class="row">
+      <input name="name" placeholder="Customer name" maxlength="100">
+      <input name="email" type="email" placeholder="Customer email" maxlength="150">
+    </div>
+    <input name="subject" placeholder="Subject" maxlength="120" required>
+    <textarea name="description" rows="4" placeholder="Describe the issue" maxlength="2000" required></textarea>
+    <button class="btn" type="submit">Create ticket</button>
+    <p id="new-ticket-msg" class="muted"></p>
+  </form>
+</details>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='tickets.js') }}"></script>{% endblock %}
